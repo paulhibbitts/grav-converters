@@ -456,6 +456,9 @@
   :is(.card--creator, .card--bridge) .card-badge { background: var(--tool-tint); color: var(--tool); }
   :is(.card--creator, .card--bridge) .btn { background: var(--tool); border-color: var(--tool); color: var(--tool-text); }
   :is(.card--creator, .card--bridge) .btn:hover { background: var(--tool-hover); border-color: var(--tool-hover); }
+  /* the small "Start fresh / Move in / Move out / Move between" label above each lead-in, echoing hibbittsdesign.org */
+  .move-label { max-width: 41.6rem; margin: 0 auto 0.35rem; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+  .move-label + .intro { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -485,9 +488,10 @@
 
   <!-- Intro -->
   <p class="intro">
-    <strong>Your content. Your call.</strong> Wherever your book or course is now – not started yet, in Pressbooks, an LMS or Docsify – these tools turn it into plain Markdown you keep: a <a href="https://docsify-this.net/">Docsify</a> site with no web server needed, or a <a href="https://getgrav.org/">Grav</a> site you run yourself. And because it stays Markdown, it can always move on again.
+    <strong>Your content. Your call.</strong> Wherever your book or course is now – not started yet, in Pressbooks, an LMS or Docsify – these tools turn it into plain Markdown you keep: a <a href="https://docsify-this.net/">Docsify</a> site hosted free on GitHub or Codeberg, or a <a href="https://getgrav.org/">Grav</a> site you run yourself. And because it stays Markdown, it can always move on again.
   </p>
   <!-- Starting from scratch: Site Creator makes a new guide or course, with nothing to convert (first, as the easiest way in) -->
+  <p class="move-label">Start fresh</p>
   <p class="intro">
     <strong>Starting from scratch?</strong> Get a new guide, textbook or course, laid out and ready for your writing.
   </p>
@@ -534,8 +538,9 @@
 
   <!-- Bringing in a book or course: the two converters, then their other downloads -->
   <hr class="divider divider--cards">
+  <p class="move-label">Move in</p>
   <p class="intro">
-    <strong>Have a Pressbooks book or LMS course?</strong> Convert it into Markdown pages, ready for Grav.
+    <strong>Have a Pressbooks book or LMS course?</strong> Convert it into Markdown pages for Grav or Docsify.
   </p>
 
   <div class="cards">
@@ -621,11 +626,12 @@
 
   <!-- Not using Grav: both converters' other downloads, right below them -->
   <p class="intro">
-    <strong>Not using Grav?</strong> Both converters above can download a book or course for Docsify-This or a Starter Kit, or as Standard Markdown with no Grav shortcodes, for most Markdown platforms.
+    <strong>Prefer Docsify or another platform?</strong> Both converters above can download a book or course for Docsify-This or a Starter Kit, or as plain Standard Markdown for most Markdown platforms.
   </p>
 
   <!-- Between Grav and Docsify: the bridge, last, as the next step after the Site Creator or a converter, and for guides and courses already in Docsify or Grav -->
   <hr class="divider divider--cards">
+  <p class="move-label">Move between</p>
   <p class="intro">
     <strong>Already using Docsify?</strong> Move guides and courses between Docsify and Grav, in either direction.
   </p>
