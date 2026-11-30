@@ -434,6 +434,14 @@
   }
   .footer-note a { color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
   .footer-note a:hover { color: var(--text); }
+  /* the header's links, styled here instead of on each link */
+  .header-sub a { color: var(--link); font-weight: 600; }
+  .header-sub a:hover { color: var(--text); }
+  /* links in the text: a light underline in the link's own colour, so the text breathes; full strength on hover (as on the converters) */
+  .header-sub a, .intro a, .card-subtitle a, .footer-note a, .example-link {
+    text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .header-sub a:hover, .intro a:hover, .card-subtitle a:hover, .footer-note a:hover, .example-link:hover { text-decoration-color: currentColor; }
 </style>
 </head>
 <body>
@@ -450,7 +458,7 @@
           Converters
           <span class="badge">Beta</span>
         </h1>
-        <div class="header-sub">Open education and publishing tools for the free <a href="https://github.com/hibbitts-design/grav-skeleton-open-course-space" style="color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Grav Open Course Space</a>, <a href="https://getgrav.org/downloads/skeletons#open-publishing-space-site" style="color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Grav Open Publishing Space</a> and <a href="https://docsify-this.net/" style="color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Docsify</a> – and the <a href="https://getgrav.org/premium/helios" style="color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Grav Premium Helios Theme</a></div>
+        <div class="header-sub">Open education and publishing tools for the free <a href="https://github.com/hibbitts-design/grav-skeleton-open-course-space">Grav Open Course Space</a>, <a href="https://getgrav.org/downloads/skeletons#open-publishing-space-site">Grav Open Publishing Space</a> and <a href="https://docsify-this.net/">Docsify</a> – and the <a href="https://getgrav.org/premium/helios">Grav Premium Helios Theme</a></div>
       </div>
     </div>
   </div>
@@ -462,7 +470,7 @@
 
   <!-- Intro -->
   <p class="intro">
-    <strong>Your content. Your call.</strong> These converters bring your Pressbooks book, LMS course or Docsify guides and courses into a modern, clean Grav site designed for the students and readers who'll use it: the free <a href="https://github.com/hibbitts-design/grav-skeleton-open-course-space">Open Course Space</a> and <a href="https://getgrav.org/downloads/skeletons#open-publishing-space-site">Open Publishing Space</a>, or the Grav Helios <a href="https://getgrav.org/downloads/skeletons#helios-course-hub">Course Hub</a> and <a href="https://getgrav.org/downloads/skeletons#helios-open-reader">Open Reader</a>, built on the Grav Premium Helios theme. Built with <a href="https://getgrav.org/">Grav CMS</a>, they're ready-to-run sites you keep and control – and your content stays in plain Markdown, so it can move on again too.
+    <strong>Your content. Your call.</strong> Wherever your book or course is now – in Pressbooks, an LMS, Docsify or not started yet – these tools turn it into plain Markdown you keep: a <a href="https://docsify-this.net/">Docsify</a> site with no web server needed, or a <a href="https://getgrav.org/">Grav</a> site you run yourself. And because it stays Markdown, it can always move on again.
   </p>
   <!-- Cards -->
   <div class="cards">
