@@ -470,7 +470,7 @@
   .family-by:hover, .family-by:focus-visible { color: #3d6f9e; }
   @media (prefers-color-scheme: dark) { .family-link { color: #eeefec; } .family-link svg { color: #b3b5b0; } .family-by { color: #a8a6a1; }
     .family-link:hover, .family-link:focus-visible, .family-by:hover, .family-by:focus-visible { color: #7fabd6; } }
-  .family-bar--home { justify-content: flex-end; }
+  .family-bar--home { justify-content: flex-start; }   /* left, as a quiet line above the title */
   /* a light underline, as on the pages' other links, so both read as links on touch screens too */
   .family-link span, .family-by span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
     text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
@@ -481,7 +481,7 @@
 
 <header class="site-header">
   <div class="site-header-inner">
-    <!-- the family's home page, so its top line only says who made it, small, on the right (as on each tool) -->
+    <!-- the family's home page, so its top line only says who made it, small, on the left above the title -->
     <nav class="header-brand-row family-bar family-bar--home" aria-label="HibbittsDesign.org">
       <a href="https://hibbittsdesign.org/" class="family-by">by <img src="assets/hd-logo.png" width="83" height="178" alt=""><span>HibbittsDesign.org</span></a>
     </nav>
