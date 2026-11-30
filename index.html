@@ -4,24 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Convert Pressbooks books and LMS course exports to Markdown for Grav Open Publishing Space, Open Course Space or Helios, move open guides and courses between Grav and Docsify, or start a new guide or course for Docsify.">
-<link rel="canonical" href="https://converters.hibbittsdesign.org/">
+<link rel="canonical" href="https://tools.hibbittsdesign.org/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://converters.hibbittsdesign.org/">
-<meta property="og:title" content="Converters – Open Education and Publishing Tools for Grav and Docsify">
+<meta property="og:url" content="https://tools.hibbittsdesign.org/">
+<meta property="og:title" content="Docsify and Grav Tools – for Open Education and Publishing">
 <meta property="og:description" content="Convert Pressbooks books and LMS course exports to Markdown for Grav Open Publishing Space, Open Course Space or Helios, move open guides and courses between Grav and Docsify, or start a new guide or course for Docsify.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Converters – Open Education and Publishing Tools for Grav and Docsify">
+<meta name="twitter:title" content="Docsify and Grav Tools – for Open Education and Publishing">
 <meta name="twitter:description" content="Convert Pressbooks books and LMS course exports to Markdown for Grav Open Publishing Space, Open Course Space or Helios, move open guides and courses between Grav and Docsify, or start a new guide or course for Docsify.">
-<title>Converters – Open Education and Publishing Tools for Grav and Docsify</title>
+<title>Docsify and Grav Tools – for Open Education and Publishing</title>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "Converters",
+  "name": "Docsify and Grav Tools",
   "itemListElement": [
     {
       "@type": "SoftwareApplication",
       "position": 1,
+      "name": "Docsify Site Creator",
+      "url": "https://docsify-site-creator.hibbittsdesign.org/",
+      "description": "Lays out a new guide, textbook or course as Markdown files from a few answers, with a live preview, for Docsify-This or a Docsify Starter Kit.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "position": 2,
       "name": "Pressbooks Converter",
       "url": "https://grav-pressbooks-converter.hibbittsdesign.org/",
       "description": "Converts a Pressbooks XHTML export to Markdown pages for Grav Open Publishing Space or Grav Helios Open Reader, or to standard, portable Markdown for other platforms.",
@@ -31,7 +41,7 @@
     },
     {
       "@type": "SoftwareApplication",
-      "position": 2,
+      "position": 3,
       "name": "Common Cartridge Converter",
       "url": "https://grav-common-cartridge-converter.hibbittsdesign.org/",
       "description": "Converts a Common Cartridge (.imscc) export from Canvas, Moodle, Brightspace, or Blackboard to Markdown pages for Grav Open Course Space or Grav Helios Course Hub, or to standard, portable Markdown for other platforms.",
@@ -41,20 +51,10 @@
     },
     {
       "@type": "SoftwareApplication",
-      "position": 3,
+      "position": 4,
       "name": "Grav Docsify Bridge",
       "url": "https://grav-docsify-bridge.hibbittsdesign.org/",
       "description": "Moves open guides and courses between Docsify-This or a Docsify Starter Kit and Grav Open Publishing Space or Open Course Space, in either direction.",
-      "applicationCategory": "WebApplication",
-      "operatingSystem": "Web",
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
-    },
-    {
-      "@type": "SoftwareApplication",
-      "position": 4,
-      "name": "Docsify Site Creator",
-      "url": "https://docsify-site-creator.hibbittsdesign.org/",
-      "description": "Lays out a new guide, textbook or course as Markdown files from a few answers, with a live preview, for Docsify-This or a Docsify Starter Kit.",
       "applicationCategory": "WebApplication",
       "operatingSystem": "Web",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
@@ -455,10 +455,10 @@
       <div class="header-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg></div>
       <div>
         <h1 class="header-title">
-          Converters
+          Docsify and Grav Tools
           <span class="badge">Beta</span>
         </h1>
-        <div class="header-sub">Open education and publishing tools for the free <a href="https://github.com/hibbitts-design/grav-skeleton-open-course-space">Grav Open Course Space</a>, <a href="https://getgrav.org/downloads/skeletons#open-publishing-space-site">Grav Open Publishing Space</a> and <a href="https://docsify-this.net/">Docsify</a> – and the <a href="https://getgrav.org/premium/helios">Grav Premium Helios Theme</a></div>
+        <div class="header-sub">For open education and publishing – with <a href="https://docsify-this.net/">Docsify</a>, the free <a href="https://getgrav.org/downloads/skeletons#open-publishing-space-site">Grav Open Publishing Space</a> and <a href="https://github.com/hibbitts-design/grav-skeleton-open-course-space">Open Course Space</a>, and the <a href="https://getgrav.org/premium/helios">Grav Premium Helios Theme</a></div>
       </div>
     </div>
   </div>
@@ -470,9 +470,59 @@
 
   <!-- Intro -->
   <p class="intro">
-    <strong>Your content. Your call.</strong> Wherever your book or course is now – in Pressbooks, an LMS, Docsify or not started yet – these tools turn it into plain Markdown you keep: a <a href="https://docsify-this.net/">Docsify</a> site with no web server needed, or a <a href="https://getgrav.org/">Grav</a> site you run yourself. And because it stays Markdown, it can always move on again.
+    <strong>Your content. Your call.</strong> Wherever your book or course is now – not started yet, in Pressbooks, an LMS or Docsify – these tools turn it into plain Markdown you keep: a <a href="https://docsify-this.net/">Docsify</a> site with no web server needed, or a <a href="https://getgrav.org/">Grav</a> site you run yourself. And because it stays Markdown, it can always move on again.
   </p>
-  <!-- Cards -->
+  <!-- Starting from scratch: Site Creator makes a new guide or course, with nothing to convert (first, as the easiest way in) -->
+  <p class="intro">
+    <strong>Starting from scratch?</strong> Answer a few questions and get a new guide, textbook or course as Markdown files – laid out and ready for your own content. When you want more, the Grav Docsify Bridge below moves it to Grav.
+  </p>
+
+  <div class="cards">
+
+    <!-- Docsify Site Creator -->
+    <div class="card">
+      <div class="card-stripe card-stripe--reader"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-icon card-icon--reader" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v7h6l-8 11v-7H5l8-11"/></svg></div>
+          <div class="card-title-group">
+            <h2 class="card-title">
+              Docsify Site Creator
+              <span class="card-badge card-badge--reader">Guides · Textbooks · Courses</span>
+            </h2>
+            <div class="card-subtitle">A few answers → <a href="https://docsify-this.net/">Docsify-This</a> or the Docsify <a href="https://github.com/hibbitts-design/docsify-open-publishing-starter-kit">Open Publishing</a> and <a href="https://github.com/hibbitts-design/docsify-open-course-starter-kit">Open Course</a> Starter Kits</div>
+          </div>
+        </div>
+        <p class="card-desc">
+          See your guide or course take shape in a live preview as you go, then download it: a cover, sections and pages with a glossary for a guide, or weekly pages, a schedule and LMS links for a course. It's built on the Docsify Open Publishing or Open Course Starter Kit, so it looks and works like their demos. Everything runs in your browser – nothing is uploaded.
+        </p>
+        <div class="card-action">
+          <a href="https://docsify-site-creator.hibbittsdesign.org/" class="btn btn--reader">
+            Open Docsify Site Creator
+          </a>
+          <!-- the two Starter Kits' demos: what a guide or course from the Site Creator looks like -->
+          <div class="example-links">
+            <a href="https://hibbitts-design.github.io/docsify-open-publishing-starter-kit/" class="example-link example-link--reader" target="_blank" rel="noopener noreferrer">
+              Example: Open Publishing Starter Kit (Docsify)
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 3H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 3H13v3.5M13 3L8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="https://hibbitts-design.github.io/docsify-open-course-starter-kit/" class="example-link example-link--reader" target="_blank" rel="noopener noreferrer">
+              Example: Open Course Starter Kit (Docsify)
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 3H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 3H13v3.5M13 3L8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bringing in a book or course: the two converters, then their other downloads -->
+  <hr class="divider divider--cards">
+  <p class="intro">
+    <strong>Have a Pressbooks book or LMS course?</strong> Convert it into Markdown pages for Grav – chapters, modules, images and settings carried across.
+  </p>
+
   <div class="cards">
 
     <!-- Open Reader Converter -->
@@ -563,42 +613,7 @@
     <strong>Not using Grav?</strong> Both converters above can download a book or course for Docsify-This or a Starter Kit, or as Standard Markdown with no Grav shortcodes, for most Markdown platforms.
   </p>
 
-  <!-- Starting from scratch: Site Creator makes a new guide or course, with nothing to convert -->
-  <hr class="divider divider--cards">
-  <p class="intro">
-    <strong>Starting from scratch?</strong> Answer a few questions and get a new guide, textbook or course as Markdown files – laid out and ready for your own content. When you want more, the Grav Docsify Bridge below moves it to Grav.
-  </p>
-
-  <div class="cards">
-
-    <!-- Docsify Site Creator -->
-    <div class="card">
-      <div class="card-stripe card-stripe--reader"></div>
-      <div class="card-body">
-        <div class="card-header">
-          <div class="card-icon card-icon--reader" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v7h6l-8 11v-7H5l8-11"/></svg></div>
-          <div class="card-title-group">
-            <h2 class="card-title">
-              Docsify Site Creator
-              <span class="card-badge card-badge--reader">Guides · Textbooks · Courses</span>
-            </h2>
-            <div class="card-subtitle">A few answers → <a href="https://docsify-this.net/">Docsify-This</a> or the Docsify <a href="https://github.com/hibbitts-design/docsify-open-publishing-starter-kit">Open Publishing</a> and <a href="https://github.com/hibbitts-design/docsify-open-course-starter-kit">Open Course</a> Starter Kits</div>
-          </div>
-        </div>
-        <p class="card-desc">
-          See your guide or course take shape in a live preview as you go, then download it: a cover, sections and pages with a glossary for a guide, or weekly pages, a schedule and LMS links for a course. Everything runs in your browser – nothing is uploaded.
-        </p>
-        <div class="card-action">
-          <a href="https://docsify-site-creator.hibbittsdesign.org/" class="btn btn--reader">
-            Open Docsify Site Creator
-          </a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Between Grav and Docsify: the bridge, the next step after the Site Creator, and for guides and courses already in Docsify or Grav -->
+  <!-- Between Grav and Docsify: the bridge, last, as the next step after the Site Creator or a converter, and for guides and courses already in Docsify or Grav -->
   <hr class="divider divider--cards">
   <p class="intro">
     <strong>Already using Docsify?</strong> Move open guides and courses between Docsify and Grav Open Publishing Space or Open Course Space, in either direction.
@@ -651,7 +666,7 @@
 
   </div>
 
-  <!-- More about the converters, after the cards so the converters come first -->
+  <!-- More about the converters, after all the cards -->
   <hr class="divider divider--cards">
   <p class="intro">
     Sites made by the Pressbooks and Common Cartridge Converters are plain Markdown files with no database, self-hosted, and each page can be embedded back into Canvas, Moodle or almost any LMS. The same open format keeps your content publicly accessible and ready for others to reuse.
