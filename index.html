@@ -442,14 +442,6 @@
     text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
     text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .header-sub a:hover, .intro a:hover, .card-subtitle a:hover, .footer-note a:hover, .example-link:hover { text-decoration-color: currentColor; }
-  /* the folded origin story: a chevron that turns down when open, as on the tool pages */
-  .origin-story summary { cursor: pointer; list-style: none; }
-  .origin-story summary::-webkit-details-marker { display: none; }   /* Safari's own triangle */
-  .origin-story summary::before { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin: 0 0.6em 0.12em 0.1em;
-    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.2s ease; }
-  .origin-story[open] summary::before { transform: rotate(45deg); }
-  .origin-story p { margin-top: 0.5rem; }
-  @media (prefers-reduced-motion: reduce) { .origin-story summary::before { transition: none; } }
 </style>
 </head>
 <body>
@@ -670,16 +662,11 @@
 
   </div>
 
-  <!-- More about the converters, after all the cards: where converted pages go, then the origin story, folded -->
+  <!-- The origin story, after all the cards -->
   <hr class="divider divider--cards">
   <p class="intro">
-    <strong>Don't have a Grav site yet?</strong> Courses go into the free <a href="https://github.com/hibbitts-design/grav-skeleton-open-course-space">Open Course Space</a> or <a href="https://getgrav.org/downloads/skeletons#helios-course-hub">Helios Course Hub</a>, and books and guides into the free <a href="https://getgrav.org/downloads/skeletons#open-publishing-space-site">Open Publishing Space</a> or <a href="https://getgrav.org/downloads/skeletons#helios-open-reader">Helios Open Reader</a> – each with demo content, and any page can be embedded in your LMS.
+    <strong>The origin story.</strong> I first built the Pressbooks Converter to see what might still be missing from the Helios Open Reader for open textbook authors, and the Common Cartridge Converter followed to do the same for Helios Course Hub. Since they could also help others bring their own content across, I made them available here – and with the free Open Publishing Space and Open Course Space sharing the same core page types, both converters work with them too. Next came the Grav Docsify Bridge, so open guides and courses can move freely between Grav and Docsify. And to round things out, the Docsify Site Creator, for starting something new as portable Markdown from the very first page.
   </p>
-
-  <details class="intro origin-story">
-    <summary><strong>The origin story</strong></summary>
-    <p>I built the Pressbooks Converter first, to see what might be still missing from the Helios Open Reader for open textbook authors. The Common Cartridge Converter followed, doing the same for Helios Course Hub. Seeing they could also help others migrate their own content, I made them available here – and as the free Open Course Space and Open Publishing Space share the same core page types, both converters now work with them too. The Grav Docsify Bridge came next, so open guides and courses can move freely between Grav and Docsify.</p>
-  </details>
 
   <hr class="divider">
 
