@@ -4,3 +4,14 @@
   # these pages never need the camera, microphone or location
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
+
+# Short addresses for each tool, easy to say in a talk, such as tools.hibbittsdesign.org/site-creator.
+# Each one sends people on to the tool's own address. ^ and $ match the whole path, so only these exact
+# addresses (with or without a closing /) redirect. 302 (not 301) so browsers don't remember them for good,
+# in case a tool's address changes later.
+<IfModule mod_alias.c>
+  RedirectMatch 302 ^/site-creator/?$ https://docsify-site-creator.hibbittsdesign.org/
+  RedirectMatch 302 ^/pressbooks/?$ https://grav-pressbooks-converter.hibbittsdesign.org/
+  RedirectMatch 302 ^/common-cartridge/?$ https://grav-common-cartridge-converter.hibbittsdesign.org/
+  RedirectMatch 302 ^/bridge/?$ https://grav-docsify-bridge.hibbittsdesign.org/
+</IfModule>
