@@ -442,6 +442,14 @@
     text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
     text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .header-sub a:hover, .intro a:hover, .card-subtitle a:hover, .footer-note a:hover, .example-link:hover { text-decoration-color: currentColor; }
+  /* the folded origin story: a chevron that turns down when open, as on the tool pages */
+  .origin-story summary { cursor: pointer; list-style: none; }
+  .origin-story summary::-webkit-details-marker { display: none; }   /* Safari's own triangle */
+  .origin-story summary::before { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin: 0 0.6em 0.12em 0.1em;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.2s ease; }
+  .origin-story[open] summary::before { transform: rotate(45deg); }
+  .origin-story p { margin-top: 0.5rem; }
+  @media (prefers-reduced-motion: reduce) { .origin-story summary::before { transition: none; } }
 </style>
 </head>
 <body>
@@ -474,7 +482,7 @@
   </p>
   <!-- Starting from scratch: Site Creator makes a new guide or course, with nothing to convert (first, as the easiest way in) -->
   <p class="intro">
-    <strong>Starting from scratch?</strong> Answer a few questions and get a new guide, textbook or course as Markdown files – laid out and ready for your own content. When you want more, the Grav Docsify Bridge below moves it to Grav.
+    <strong>Starting from scratch?</strong> Get a new guide, textbook or course, laid out and ready for your writing.
   </p>
 
   <div class="cards">
@@ -494,7 +502,7 @@
           </div>
         </div>
         <p class="card-desc">
-          See your guide or course take shape in a live preview as you go, then download it: a cover, sections and pages with a glossary for a guide, or weekly pages, a schedule and LMS links for a course. It's built on the Docsify Open Publishing or Open Course Starter Kit, so it looks and works like their demos. Everything runs in your browser – nothing is uploaded.
+          See your guide or course take shape in a live preview, then download it – built on the Docsify Open Publishing and Open Course Starter Kits. Everything runs in your browser.
         </p>
         <div class="card-action">
           <a href="https://docsify-site-creator.hibbittsdesign.org/" class="btn btn--reader">
@@ -520,7 +528,7 @@
   <!-- Bringing in a book or course: the two converters, then their other downloads -->
   <hr class="divider divider--cards">
   <p class="intro">
-    <strong>Have a Pressbooks book or LMS course?</strong> Convert it into Markdown pages for Grav – chapters, modules, images and settings carried across.
+    <strong>Have a Pressbooks book or LMS course?</strong> Convert it into Markdown pages, ready for Grav.
   </p>
 
   <div class="cards">
@@ -540,7 +548,7 @@
           </div>
         </div>
         <p class="card-desc">
-          Convert a Pressbooks XHTML export into a better reading experience, built for the web. Sections, chapters, learning objectives, H5P activities, cover image, license, and OER attribution all carried across automatically. Shareable, searchable, and yours to keep.
+          Turn a Pressbooks export into a reading experience built for the web – chapters, learning objectives, H5P activities and attribution carried across.
         </p>
         <div class="card-action">
           <a href="https://grav-pressbooks-converter.hibbittsdesign.org/" class="btn btn--reader">
@@ -579,7 +587,7 @@
           </div>
         </div>
         <p class="card-desc">
-          Convert a Common Cartridge (.imscc) export into a modern course home, yours to keep: embed individual pages into your LMS, or run it standalone and partner with other platforms for grading, assignments, and quizzes. Modules, learning objectives, embedded video, course image, license, and syllabus all carried across.
+          Turn an LMS course export into a modern course home you keep – embed its pages back into your LMS, or run it on its own.
         </p>
         <div class="card-action">
           <a href="https://grav-common-cartridge-converter.hibbittsdesign.org/" class="btn btn--hub">
@@ -598,10 +606,6 @@
               Example: Digital Animation (Helios Course Hub)
               <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 3H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 3H13v3.5M13 3L8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a href="https://demo.hibbittsdesign.org/variants/grav-open-course-space-common-cartridge-to/introduction-to-teaching-2026" class="example-link example-link--hub" target="_blank" rel="noopener noreferrer">
-              Example: Introduction to Teaching Online (Open Course Space)
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 3H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 3H13v3.5M13 3L8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
           </div>
         </div>
       </div>
@@ -616,7 +620,7 @@
   <!-- Between Grav and Docsify: the bridge, last, as the next step after the Site Creator or a converter, and for guides and courses already in Docsify or Grav -->
   <hr class="divider divider--cards">
   <p class="intro">
-    <strong>Already using Docsify?</strong> Move open guides and courses between Docsify and Grav Open Publishing Space or Open Course Space, in either direction.
+    <strong>Already using Docsify?</strong> Move guides and courses between Docsify and Grav, in either direction.
   </p>
 
   <div class="cards">
@@ -632,11 +636,11 @@
               Grav Docsify Bridge
               <span class="card-badge card-badge--reader">Open Publishing · Course Space · Docsify</span>
             </h2>
-            <div class="card-subtitle">The free <a href="https://getgrav.org/downloads/skeletons#open-publishing-space-site">Grav Open Publishing Space</a> guides and <a href="https://github.com/hibbitts-design/grav-skeleton-open-course-space">Grav Open Course Space</a> courses ⇄ <a href="https://docsify-this.net/">Docsify-This</a> and the Docsify <a href="https://github.com/hibbitts-design/docsify-open-publishing-starter-kit">Open Publishing</a> and <a href="https://github.com/hibbitts-design/docsify-open-course-starter-kit">Open Course</a> Starter Kits</div>
+            <div class="card-subtitle">Grav <a href="https://getgrav.org/downloads/skeletons#open-publishing-space-site">Open Publishing Space</a> and <a href="https://github.com/hibbitts-design/grav-skeleton-open-course-space">Open Course Space</a> ⇄ <a href="https://docsify-this.net/">Docsify-This</a> and the Docsify Starter Kits</div>
           </div>
         </div>
         <p class="card-desc">
-          Bring a Docsify site into Grav from its GitHub address, or turn your Grav guides or courses (one course, or a whole site of them) into plain Markdown pages for Docsify. Pages, images, callouts, embeds and settings all carried across.
+          Bring a Docsify site into Grav from its GitHub address, or turn Grav guides and courses into plain Markdown pages for Docsify.
         </p>
         <div class="card-action">
           <a href="https://grav-docsify-bridge.hibbittsdesign.org/" class="btn btn--reader">
@@ -666,21 +670,16 @@
 
   </div>
 
-  <!-- More about the converters, after all the cards -->
+  <!-- More about the converters, after all the cards: where converted pages go, then the origin story, folded -->
   <hr class="divider divider--cards">
   <p class="intro">
-    Sites made by the Pressbooks and Common Cartridge Converters are plain Markdown files with no database, self-hosted, and each page can be embedded back into Canvas, Moodle or almost any LMS. The same open format keeps your content publicly accessible and ready for others to reuse.
+    <strong>Don't have a Grav site yet?</strong> Courses go into the free <a href="https://github.com/hibbitts-design/grav-skeleton-open-course-space">Open Course Space</a> or <a href="https://getgrav.org/downloads/skeletons#helios-course-hub">Helios Course Hub</a>, and books and guides into the free <a href="https://getgrav.org/downloads/skeletons#open-publishing-space-site">Open Publishing Space</a> or <a href="https://getgrav.org/downloads/skeletons#helios-open-reader">Helios Open Reader</a> – each with demo content, and any page can be embedded in your LMS.
   </p>
 
-  <!-- Prerequisite note -->
-  <p class="intro">
-    <strong>Don't have a Grav site yet?</strong> Courses go into the free <a href="https://github.com/hibbitts-design/grav-skeleton-open-course-space">Grav Open Course Space</a> (also for Docsify courses) or <a href="https://getgrav.org/downloads/skeletons#helios-course-hub">Grav Helios Course Hub</a>. Books and guides go into the free <a href="https://getgrav.org/downloads/skeletons#open-publishing-space-site">Grav Open Publishing Space</a> or <a href="https://getgrav.org/downloads/skeletons#helios-open-reader">Grav Helios Open Reader</a>. Each comes with demo content, so you'll see a working example right away – or preview your own converted pages first, no installation needed.
-  </p>
-
-  <!-- Origin story -->
-  <p class="intro">
-    <strong>The origin story.</strong> I built the Pressbooks Converter first, to see what might be still missing from the Helios Open Reader for open textbook authors. The Common Cartridge Converter followed, doing the same for Helios Course Hub. Seeing they could also help others migrate their own content, I made them available here – and as the free Open Course Space and Open Publishing Space share the same core page types, both converters now work with them too. The Grav Docsify Bridge came next, so open guides and courses can move freely between Grav and Docsify.
-  </p>
+  <details class="intro origin-story">
+    <summary><strong>The origin story</strong></summary>
+    <p>I built the Pressbooks Converter first, to see what might be still missing from the Helios Open Reader for open textbook authors. The Common Cartridge Converter followed, doing the same for Helios Course Hub. Seeing they could also help others migrate their own content, I made them available here – and as the free Open Course Space and Open Publishing Space share the same core page types, both converters now work with them too. The Grav Docsify Bridge came next, so open guides and courses can move freely between Grav and Docsify.</p>
+  </details>
 
   <hr class="divider">
 
