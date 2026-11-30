@@ -459,14 +459,27 @@
   /* the small "Start fresh / Move in / Move out / Move between" label above each lead-in, echoing hibbittsdesign.org */
   .move-label { max-width: 41.6rem; margin: 0 auto 0.35rem; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
   .move-label + .intro { margin-top: 0; }
+  /* the family bar at the top of the header, the same on all the Docsify and Grav Site Tools */
+  .family-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; flex-wrap: wrap; }
+  .family-link { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #1d1e1c; text-decoration: none; }
+  .family-link svg { color: #5c5e5a; }
+  .family-link:hover, .family-link:focus-visible { color: #3d6f9e; }
+  .family-by { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #73756f; text-decoration: none; }
+  .family-by img { height: 16px; width: auto; }
+  .family-by span { font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.02em; }
+  .family-by:hover, .family-by:focus-visible { color: #3d6f9e; }
+  @media (prefers-color-scheme: dark) { .family-link { color: #eeefec; } .family-link svg { color: #b3b5b0; } .family-by { color: #a8a6a1; }
+    .family-link:hover, .family-link:focus-visible, .family-by:hover, .family-by:focus-visible { color: #7fabd6; } }
+  .family-bar--home { justify-content: flex-end; }
 </style>
 </head>
 <body>
 
 <header class="site-header">
   <div class="site-header-inner">
-    <div class="header-brand-row">
-      <a class="wordmark" href="https://hibbittsdesign.org/"><img src="assets/hd-logo.png" width="83" height="178" alt=""><span>HibbittsDesign<wbr>.org</span></a>
+    <!-- the family's home page, so its top line only says who made it, small, on the right (as on each tool) -->
+    <div class="header-brand-row family-bar family-bar--home">
+      <a href="https://hibbittsdesign.org/" class="family-by">by <img src="assets/hd-logo.png" width="83" height="178" alt=""><span>HibbittsDesign.org</span></a>
     </div>
     <div class="header">
       <!-- a wrench and screwdriver (Tabler "tools"), for a page of tools; the same drawing is the favicon -->
