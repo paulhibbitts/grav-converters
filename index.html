@@ -471,6 +471,10 @@
   @media (prefers-color-scheme: dark) { .family-link { color: #eeefec; } .family-link svg { color: #b3b5b0; } .family-by { color: #a8a6a1; }
     .family-link:hover, .family-link:focus-visible, .family-by:hover, .family-by:focus-visible { color: #7fabd6; } }
   .family-bar--home { justify-content: flex-end; }
+  /* a light underline, as on the pages' other links, so both read as links on touch screens too */
+  .family-link span, .family-by span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+  .family-link:hover span, .family-link:focus-visible span, .family-by:hover span, .family-by:focus-visible span { text-decoration-color: currentColor; }
 </style>
 </head>
 <body>
@@ -478,9 +482,9 @@
 <header class="site-header">
   <div class="site-header-inner">
     <!-- the family's home page, so its top line only says who made it, small, on the right (as on each tool) -->
-    <div class="header-brand-row family-bar family-bar--home">
+    <nav class="header-brand-row family-bar family-bar--home" aria-label="HibbittsDesign.org">
       <a href="https://hibbittsdesign.org/" class="family-by">by <img src="assets/hd-logo.png" width="83" height="178" alt=""><span>HibbittsDesign.org</span></a>
-    </div>
+    </nav>
     <div class="header">
       <!-- a wrench and screwdriver (Tabler "tools"), for a page of tools; the same drawing is the favicon -->
       <div class="header-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4"/><path d="M14.5 5.5l4 4"/><path d="M12 8l-5 -5l-4 4l5 5"/><path d="M7 8l-1.5 1.5"/><path d="M16 12l5 5l-4 4l-5 -5"/><path d="M16 17l-1.5 1.5"/></svg></div>
