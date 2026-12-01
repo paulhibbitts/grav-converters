@@ -452,6 +452,9 @@
   }
   :root[data-theme="dark"] .card--creator { --tool: #6fc484; --tool-hover: #8fd29e; --tool-text: #17181a; --tool-tint: #1e3324; }
   :root[data-theme="dark"] .card--bridge  { --tool: #7fabd6; --tool-hover: #a3c1dc; --tool-text: #17181a; --tool-tint: #1d2c3b; }
+  /* the Site Creator card shows the Docsify logo, as the Site Creator's own header does, on no tinted square */
+  .card--creator .card-icon.card-icon--logo { background: none; }
+  .card-icon--logo img { width: 2rem; height: auto; }
   :is(.card--creator, .card--bridge) .card-stripe { background: var(--tool); }
   :is(.card--creator, .card--bridge) .card-icon,
   :is(.card--creator, .card--bridge) .card-badge { background: var(--tool-tint); color: var(--tool); }
@@ -508,7 +511,7 @@
       <div class="card-stripe card-stripe--reader"></div>
       <div class="card-body">
         <div class="card-header">
-          <div class="card-icon card-icon--reader" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v7h6l-8 11v-7H5l8-11"/></svg></div>
+          <div class="card-icon card-icon--logo" aria-hidden="true"><img src="assets/docsify-logo.svg" alt=""></div>
           <div class="card-title-group">
             <h2 class="card-title">
               Docsify Site Creator
