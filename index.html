@@ -444,13 +444,13 @@
   .header-sub a:hover, .intro a:hover, .card-subtitle a:hover, .footer-note a:hover, .example-link:hover { text-decoration-color: currentColor; }
   /* each card in its own tool's colour, so it matches the page it opens: the converters keep the purple above,
      the Site Creator is its green and the Bridge its muted blue (--tool is the colour, --tool-tint its pale background) */
-  .card--creator { --tool: #317343; --tool-hover: #285e37; --tool-text: #ffffff; --tool-tint: #e7f3e8; }
+  .card--creator { --tool: #15803d; --tool-hover: #166534; --tool-text: #ffffff; --tool-tint: #dcfce7; }
   .card--bridge  { --tool: #3d6f9e; --tool-hover: #325c84; --tool-text: #ffffff; --tool-tint: #e3edf6; }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .card--creator { --tool: #6fc484; --tool-hover: #8fd29e; --tool-text: #17181a; --tool-tint: #1e3324; }
+    :root:not([data-theme="light"]) .card--creator { --tool: #4ade80; --tool-hover: #86efac; --tool-text: #17181a; --tool-tint: #14532d; }
     :root:not([data-theme="light"]) .card--bridge  { --tool: #7fabd6; --tool-hover: #a3c1dc; --tool-text: #17181a; --tool-tint: #1d2c3b; }
   }
-  :root[data-theme="dark"] .card--creator { --tool: #6fc484; --tool-hover: #8fd29e; --tool-text: #17181a; --tool-tint: #1e3324; }
+  :root[data-theme="dark"] .card--creator { --tool: #4ade80; --tool-hover: #86efac; --tool-text: #17181a; --tool-tint: #14532d; }
   :root[data-theme="dark"] .card--bridge  { --tool: #7fabd6; --tool-hover: #a3c1dc; --tool-text: #17181a; --tool-tint: #1d2c3b; }
   /* the Site Creator card shows the Docsify logo, as the Site Creator's own header does, on no tinted square */
   .card--creator .card-icon.card-icon--logo { background: none; }
