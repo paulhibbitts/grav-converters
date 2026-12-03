@@ -98,7 +98,6 @@
     --rdr-badge-text: #6a5691;
     --icon-hub-bg:    #ede9f4;
     --icon-rdr-bg:    #ede9f4;
-    --icon-header-bg: #eeece8;
     --link:           #3d6f9e;
     --focus:          #3d6f9e;
     --radius:         16px;
@@ -125,7 +124,6 @@
       --rdr-badge-text: #b09bd4;
       --icon-hub-bg:    #2a2340;
       --icon-rdr-bg:    #2a2340;
-      --icon-header-bg: #26241f;
       --link:           #7fabd6;
       --focus:          #7fabd6;
     }
@@ -150,7 +148,6 @@
     --rdr-badge-text: #6a5691;
     --icon-hub-bg:    #ede9f4;
     --icon-rdr-bg:    #ede9f4;
-    --icon-header-bg: #eeece8;
     --link:           #3d6f9e;
     --focus:          #3d6f9e;
   }
@@ -174,7 +171,6 @@
     --rdr-badge-text: #b09bd4;
     --icon-hub-bg:    #2a2340;
     --icon-rdr-bg:    #2a2340;
-    --icon-header-bg: #26241f;
     --link:           #7fabd6;
     --focus:          #7fabd6;
   }
@@ -227,22 +223,23 @@
     margin-left: auto;
     margin-right: auto;
   }
+  /* the tools symbol in white on a grey square, as in this page's favicon and the
+     Docsify and Grav Site Tools link on the tool pages (the same in light and dark mode) */
   .header-icon {
     width: 2.75rem;
     height: 2.75rem;
-    background: var(--icon-header-bg);
-    border-radius: 10px;
+    background: #5c5e5a;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-subtle);
+    color: #fcfcfb;
     flex-shrink: 0;
   }
-  .header-icon svg { width: 22px; height: 22px; }
-  @media (prefers-color-scheme: dark) {
-    .header-icon { background: var(--icon-header-bg); }
+  .header-icon svg { width: 24px; height: 24px; stroke-width: 2.4; }
+  /* on phones the title wraps, so keep the icon level with its first line */
+  @media (max-width: 640px) {
+    .header { align-items: flex-start; }
   }
-  :root[data-theme="dark"] .header-icon { background: var(--icon-header-bg); }
   /* matches .text-2xl.font-bold.tracking-tight on the other converter pages */
   .header-title {
     font-size: 1.5rem;
