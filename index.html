@@ -85,8 +85,6 @@
     --text-subtle:    #5c5e5a;
     --text-muted:     #73756f;
     --accent:         #6a5691;
-    --accent-hover:   #5a4a7d;
-    --accent-text:    #ffffff;
     --border:         #e6e5e1;
     --badge-bg:       #e6e5e1;
     --badge-text:     #5c5e5a;
@@ -109,8 +107,6 @@
       --text-subtle:    #b3b5b0;
       --text-muted:     #858785;
       --accent:         #b09bd4;
-      --accent-hover:   #c3b0e0;
-      --accent-text:    #17181a;
       --border:         #2e3033;
       --badge-bg:       #2e3033;
       --badge-text:     #b3b5b0;
@@ -131,8 +127,6 @@
     --text-subtle:    #5c5e5a;
     --text-muted:     #73756f;
     --accent:         #6a5691;
-    --accent-hover:   #5a4a7d;
-    --accent-text:    #ffffff;
     --border:         #e6e5e1;
     --badge-bg:       #e6e5e1;
     --badge-text:     #5c5e5a;
@@ -152,8 +146,6 @@
     --text-subtle:    #b3b5b0;
     --text-muted:     #858785;
     --accent:         #b09bd4;
-    --accent-hover:   #c3b0e0;
-    --accent-text:    #17181a;
     --border:         #2e3033;
     --badge-bg:       #2e3033;
     --badge-text:     #b3b5b0;
@@ -394,21 +386,14 @@
     text-decoration: none;
     transition: background 0.12s, color 0.12s;
   }
-  .btn--hub {
-    background: var(--accent);
-    color: var(--accent-text);
-    border-color: var(--accent);
+  /* outlined in the tool's colour, so each card's icon stays its strongest mark
+     (a light tint of the same colour on hover); --reader is kept as an alias of --hub */
+  .btn--hub, .btn--reader {
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
   }
-  .btn--hub:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-
-  /* Course Hub and Open Reader are one family (amber) on hibbittsdesign.org, so
-     both buttons now share the .btn--hub treatment; --reader kept as an alias. */
-  .btn--reader {
-    background: var(--accent);
-    color: var(--accent-text);
-    border-color: var(--accent);
-  }
-  .btn--reader:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn--hub:hover, .btn--reader:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 
@@ -442,14 +427,14 @@
   .header-sub a:hover, .intro a:hover, .card-subtitle a:hover, .footer-note a:hover, .example-link:hover { text-decoration-color: currentColor; }
   /* each card in its own tool's colour, so it matches the page it opens: the converters keep the purple above,
      the Site Creator is its green and the Bridge its muted blue (--tool is the colour, --tool-tint its pale background) */
-  .card--creator { --tool: #15803d; --tool-hover: #166534; --tool-text: #ffffff; --tool-tint: #dcfce7; }
-  .card--bridge  { --tool: #3d6f9e; --tool-hover: #325c84; --tool-text: #ffffff; --tool-tint: #e3edf6; }
+  .card--creator { --tool: #15803d; --tool-hover: #166534; --tool-tint: #dcfce7; }
+  .card--bridge  { --tool: #3d6f9e; --tool-hover: #325c84; --tool-tint: #e3edf6; }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .card--creator { --tool: #4ade80; --tool-hover: #86efac; --tool-text: #17181a; --tool-tint: #14532d; }
-    :root:not([data-theme="light"]) .card--bridge  { --tool: #7fabd6; --tool-hover: #a3c1dc; --tool-text: #17181a; --tool-tint: #1d2c3b; }
+    :root:not([data-theme="light"]) .card--creator { --tool: #4ade80; --tool-hover: #86efac; --tool-tint: #14532d; }
+    :root:not([data-theme="light"]) .card--bridge  { --tool: #7fabd6; --tool-hover: #a3c1dc; --tool-tint: #1d2c3b; }
   }
-  :root[data-theme="dark"] .card--creator { --tool: #4ade80; --tool-hover: #86efac; --tool-text: #17181a; --tool-tint: #14532d; }
-  :root[data-theme="dark"] .card--bridge  { --tool: #7fabd6; --tool-hover: #a3c1dc; --tool-text: #17181a; --tool-tint: #1d2c3b; }
+  :root[data-theme="dark"] .card--creator { --tool: #4ade80; --tool-hover: #86efac; --tool-tint: #14532d; }
+  :root[data-theme="dark"] .card--bridge  { --tool: #7fabd6; --tool-hover: #a3c1dc; --tool-tint: #1d2c3b; }
   /* the Site Creator card shows its favicon, a green page with a plus in the Docsify logo's colours */
   .card-icon--logo svg { width: auto; height: 1.75rem; }
   /* the Bridge card shows its favicon too: the arrows in white on a blue square */
@@ -458,8 +443,8 @@
   :is(.card--creator, .card--bridge) .card-badge { background: var(--tool-tint); color: var(--tool); }
   /* the Bridge's small badge text a shade darker, for WCAG AA contrast (4.5:1) on its pale blue, as on the Bridge itself */
   .card--bridge .card-badge { color: var(--tool-hover); }
-  :is(.card--creator, .card--bridge) .btn { background: var(--tool); border-color: var(--tool); color: var(--tool-text); }
-  :is(.card--creator, .card--bridge) .btn:hover { background: var(--tool-hover); border-color: var(--tool-hover); }
+  :is(.card--creator, .card--bridge) .btn { color: var(--tool); border-color: var(--tool); }
+  :is(.card--creator, .card--bridge) .btn:hover { background: color-mix(in srgb, var(--tool) 10%, transparent); }
   /* the small "Start fresh / Move in / Move out / Move between" label above each lead-in, echoing hibbittsdesign.org */
   .move-label { max-width: 41.6rem; margin: 0 auto 0.35rem; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
   .move-label + .intro { margin-top: 0; }
