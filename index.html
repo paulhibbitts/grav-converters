@@ -96,8 +96,6 @@
     --hub-badge-text: #6a5691;
     --rdr-badge-bg:   #ede9f4;
     --rdr-badge-text: #6a5691;
-    --icon-hub-bg:    #ede9f4;
-    --icon-rdr-bg:    #ede9f4;
     --link:           #3d6f9e;
     --focus:          #3d6f9e;
     --radius:         16px;
@@ -122,8 +120,6 @@
       --hub-badge-text: #b09bd4;
       --rdr-badge-bg:   #2a2340;
       --rdr-badge-text: #b09bd4;
-      --icon-hub-bg:    #2a2340;
-      --icon-rdr-bg:    #2a2340;
       --link:           #7fabd6;
       --focus:          #7fabd6;
     }
@@ -146,8 +142,6 @@
     --hub-badge-text: #6a5691;
     --rdr-badge-bg:   #ede9f4;
     --rdr-badge-text: #6a5691;
-    --icon-hub-bg:    #ede9f4;
-    --icon-rdr-bg:    #ede9f4;
     --link:           #3d6f9e;
     --focus:          #3d6f9e;
   }
@@ -169,8 +163,6 @@
     --hub-badge-text: #b09bd4;
     --rdr-badge-bg:   #2a2340;
     --rdr-badge-text: #b09bd4;
-    --icon-hub-bg:    #2a2340;
-    --icon-rdr-bg:    #2a2340;
     --link:           #7fabd6;
     --focus:          #7fabd6;
   }
@@ -320,8 +312,9 @@
     flex-shrink: 0;
   }
   .card-icon svg { width: 17px; height: 17px; }
-  .card-icon--hub    { background: var(--icon-hub-bg); color: var(--hub-badge-text); }
-  .card-icon--reader { background: var(--icon-rdr-bg); color: var(--rdr-badge-text); }
+  /* each converter card shows its tool's favicon: the symbol in white on a purple square (the same in light and dark mode) */
+  .card-icon--hub, .card-icon--reader { background: #6a5691; color: #fcfcfb; border-radius: 0; }
+  .card-icon--hub svg, .card-icon--reader svg { stroke-width: 2.4; }
 
   .card-title-group { flex: 1; }
   .card-title {
@@ -457,11 +450,11 @@
   }
   :root[data-theme="dark"] .card--creator { --tool: #4ade80; --tool-hover: #86efac; --tool-text: #17181a; --tool-tint: #14532d; }
   :root[data-theme="dark"] .card--bridge  { --tool: #7fabd6; --tool-hover: #a3c1dc; --tool-text: #17181a; --tool-tint: #1d2c3b; }
-  /* the Site Creator card shows its favicon, a green page with a plus in the Docsify logo's colours, on no tinted square */
-  .card--creator .card-icon.card-icon--logo { background: none; }
+  /* the Site Creator card shows its favicon, a green page with a plus in the Docsify logo's colours */
   .card-icon--logo svg { width: auto; height: 1.75rem; }
+  /* the Bridge card shows its favicon too: the arrows in white on a blue square */
+  .card--bridge .card-icon { background: #3d6f9e; color: #fcfcfb; }
   :is(.card--creator, .card--bridge) .card-stripe { background: var(--tool); }
-  :is(.card--creator, .card--bridge) .card-icon,
   :is(.card--creator, .card--bridge) .card-badge { background: var(--tool-tint); color: var(--tool); }
   /* the Bridge's small badge text a shade darker, for WCAG AA contrast (4.5:1) on its pale blue, as on the Bridge itself */
   .card--bridge .card-badge { color: var(--tool-hover); }
