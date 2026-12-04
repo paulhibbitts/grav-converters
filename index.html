@@ -294,6 +294,10 @@
     align-items: center;
     gap: 0.625rem;
   }
+  /* on phones the card heading wraps, so keep the icon level with the tool's name */
+  @media (max-width: 640px) {
+    .card-header { align-items: flex-start; }
+  }
   .card-icon {
     width: 2rem;
     height: 2rem;
