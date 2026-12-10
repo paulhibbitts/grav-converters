@@ -17,10 +17,10 @@ if (!defined('REDIRECT_ADDRESS')) {
     define('REDIRECT_ADDRESS', 'https://tools.hibbittsdesign.org/github-publish/token.php');
 }
 
-// The sign-in code and token must never be kept by a browser or sent on to another site
+// The sign-in code and token must never be kept by a browser. (The host already sends X-Frame-Options and
+// Referrer-Policy; sending them again here gave two different values, which browsers may ignore – so this page's
+// address is kept from other sites with the referrer line in the page itself, below.)
 header('Cache-Control: no-store');
-header('Referrer-Policy: no-referrer');
-header('X-Frame-Options: DENY');
 
 // Shows a short page that sends $message to the Site Starter tab, if it's still open, then closes the popup.
 // The message is written as JSON, with < > & ' " escaped, so nothing in it can break out of the script.
@@ -28,7 +28,7 @@ function sendToSiteStarter($message, $note)
 {
     $json = json_encode($message, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
     $address = json_encode(SITE_STARTER_ADDRESS);
-    echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Docsify Site Starter</title></head>';
+    echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Docsify Site Starter</title></head>';
     echo '<body style="font-family: sans-serif; padding: 2rem;"><p>' . htmlspecialchars($note) . '</p>';
     echo "<script>if (window.opener) { window.opener.postMessage($json, $address); window.close(); }</script>";
     echo '</body></html>';
@@ -44,7 +44,7 @@ if (!preg_match('/^[A-Za-z0-9]{16,64}$/', $state)) {
 
 // Opened directly, not through GitHub's sign-in
 if ($state === '' || (!isset($_GET['code']) && !isset($_GET['error']))) {
-    echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Docsify Site Starter</title></head>';
+    echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Docsify Site Starter</title></head>';
     echo '<body style="font-family: sans-serif; padding: 2rem;"><p>Nothing to do here – this page is used by ';
     echo '<a href="https://docsify-site-starter.hibbittsdesign.org/">Docsify Site Starter</a> when publishing to GitHub.</p></body></html>';
     exit;
