@@ -6,3 +6,6 @@
 .vscode?
 .claude
 .claude?
+
+# Publish to GitHub: the real secrets file is never committed
+github-publish-secrets.php
