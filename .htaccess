@@ -13,9 +13,9 @@ Options -Indexes
 # addresses (with or without a closing /) redirect. 302 (not 301) so browsers don't remember them for good,
 # in case a tool's address changes later.
 <IfModule mod_alias.c>
-  RedirectMatch 302 ^/site-starter/?$ https://docsify-site-starter.hibbittsdesign.org/
+  RedirectMatch 302 ^/site-starter/?$ https://docsify-site-starter.net/
   # its earlier name, still in older talks and posts
-  RedirectMatch 302 ^/site-creator/?$ https://docsify-site-starter.hibbittsdesign.org/
+  RedirectMatch 302 ^/site-creator/?$ https://docsify-site-starter.net/
   RedirectMatch 302 ^/pressbooks/?$ https://grav-pressbooks-converter.hibbittsdesign.org/
   RedirectMatch 302 ^/common-cartridge/?$ https://grav-common-cartridge-converter.hibbittsdesign.org/
   RedirectMatch 302 ^/bridge/?$ https://grav-docsify-bridge.hibbittsdesign.org/
