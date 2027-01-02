@@ -9,7 +9,11 @@
 header('Cache-Control: no-store');
 
 // Only Site Starter (and its local copy for testing) can use this page
-$allowedOrigins = ['https://docsify-site-starter.hibbittsdesign.org', 'http://localhost:8790'];
+$allowedOrigins = [
+    'https://docsify-site-starter.net',
+    'https://docsify-site-starter.hibbittsdesign.org',   // its address before January 2027
+    'http://localhost:8790'
+];
 $origin = isset($_SERVER['HTTP_ORIGIN']) ? $_SERVER['HTTP_ORIGIN'] : '';
 if (!in_array($origin, $allowedOrigins, true)) {
     http_response_code(403);

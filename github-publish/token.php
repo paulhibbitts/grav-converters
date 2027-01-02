@@ -8,9 +8,11 @@
 // local/token.php uses this same page for testing at http://localhost:8790, by setting SITE_STARTER_ADDRESS and
 // REDIRECT_ADDRESS before it includes this file.
 
-// Where the token is sent: only this address can receive it
+// Where the token is sent: only Site Starter's own addresses can receive it
 if (!defined('SITE_STARTER_ADDRESS')) {
-    define('SITE_STARTER_ADDRESS', 'https://docsify-site-starter.hibbittsdesign.org');
+    define('SITE_STARTER_ADDRESS', 'https://docsify-site-starter.net');
+    // its address before January 2027, so publishing works before and after the move
+    define('EARLIER_ADDRESS', 'https://docsify-site-starter.hibbittsdesign.org');
 }
 // This page's own address, as listed in the GitHub app's redirect URIs (GitHub checks they match)
 if (!defined('REDIRECT_ADDRESS')) {
@@ -27,10 +29,20 @@ header('Cache-Control: no-store');
 function sendToSiteStarter($message, $note)
 {
     $json = json_encode($message, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
-    $address = json_encode(SITE_STARTER_ADDRESS);
+    $addresses = [SITE_STARTER_ADDRESS];
+    if (defined('EARLIER_ADDRESS')) {
+        $addresses[] = EARLIER_ADDRESS;
+    }
+
+    // The browser delivers a message only when the tab is at the address named, so the others go nowhere
+    $sendLines = '';
+    foreach ($addresses as $address) {
+        $sendLines .= 'window.opener.postMessage(' . $json . ', ' . json_encode($address) . '); ';
+    }
+
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Docsify Site Starter</title></head>';
     echo '<body style="font-family: sans-serif; padding: 2rem;"><p>' . htmlspecialchars($note) . '</p>';
-    echo "<script>if (window.opener) { window.opener.postMessage($json, $address); window.close(); }</script>";
+    echo '<script>if (window.opener) { ' . $sendLines . 'window.close(); }</script>';
     echo '</body></html>';
     exit;
 }
@@ -46,7 +58,7 @@ if (!preg_match('/^[A-Za-z0-9]{16,64}$/', $state)) {
 if ($state === '' || (!isset($_GET['code']) && !isset($_GET['error']))) {
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Docsify Site Starter</title></head>';
     echo '<body style="font-family: sans-serif; padding: 2rem;"><p>Nothing to do here – this page is used by ';
-    echo '<a href="https://docsify-site-starter.hibbittsdesign.org/">Docsify Site Starter</a> when publishing to GitHub.</p></body></html>';
+    echo '<a href="https://docsify-site-starter.net/">Docsify Site Starter</a> when publishing to GitHub.</p></body></html>';
     exit;
 }
 
